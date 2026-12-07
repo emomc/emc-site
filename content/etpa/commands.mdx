@@ -1,0 +1,19 @@
+---
+title: 命令与权限
+description: ETPA 跨服 TPA 玩家命令和管理员命令说明。
+---
+
+请求默认 30 秒后过期，发起请求后有 60 秒冷却；每位玩家同一时间只能参与一个请求。
+
+| 命令 | 用途 | 权限 |
+| --- | --- | --- |
+| `/tpa <玩家>` | 请求传送到目标玩家 | `etpa.tpa` |
+| `/tpaccept` | 接受传送请求 | `etpa.tpa` |
+| `/tpdeny` | 拒绝传送请求 | `etpa.tpa` |
+| `/tpcancel` | 取消自己发出的请求 | `etpa.tpa` |
+| `/etpa status` | 查看插件状态 | `etpa.admin` |
+| `/etpa servers` | 查看已发现的服务器 | `etpa.admin` |
+| `/etpa reload` | 重新载入配置 | `etpa.admin` |
+| `/etpa publish` | 发布跨服消息 | `etpa.admin` |
+
+接受请求后，Velocity 会切换请求者所在子服，并让目标玩家执行配置中的传送命令。目标玩家必须在后端拥有对应命令权限；Velocity 只能确认命令已提交，不能确认实际传送是否成功。

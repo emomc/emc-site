@@ -1,0 +1,40 @@
+---
+title: 安装与配置
+description: 准备运行环境，构建并安装 ETPA 到 Velocity 代理。
+---
+
+## 环境要求
+
+- Java 17
+- Velocity 3.4.0
+- 从源码构建时需要 Maven 3.9 或更新版本
+
+## 构建插件
+
+在 ETPA 源码目录运行：
+
+```bash
+mvn clean package
+```
+
+构建产物为 `target/etpa-core-0.1.0-SNAPSHOT.jar`。
+
+## 安装到 Velocity
+
+将构建出的 JAR 放进 Velocity 的 `plugins` 目录，然后启动代理。ETPA 会在自己的数据目录生成默认配置。
+
+## 配置
+
+按代理配置填写本地服务器名；后端插件需要注册相同的插件消息通道。
+
+```yaml
+local-server-name: proxy
+plugin-message-channel: etpa:bridge
+broadcast-on-publish: true
+verbose-logging: false
+request-timeout-seconds: 30
+cooldown-seconds: 60
+teleport-command: "/tp {requester} {target}"
+```
+
+修改配置后，使用 `/etpa reload` 重新载入。

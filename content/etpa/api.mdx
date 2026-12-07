@@ -1,0 +1,18 @@
+---
+title: 开发者 API
+description: 在其他 Velocity 插件中订阅 ETPA 跨服消息。
+---
+
+其他 Velocity 插件可从 ETPA API 获取消息总线，并订阅具体主题：
+
+```java
+EtpaProvider.get().ifPresent(etpa -> {
+    etpa.bus().subscribe("lobby.switch", message -> {
+        logger.info("switch request: " + message.payload());
+    });
+});
+```
+
+消息发布后，订阅相同主题的插件会收到消息及其负载。跨服消息使用的主题由插件自行约定。
+
+[在 GitHub 查看 ETPA 源码](https://github.com/emomc/etpa)

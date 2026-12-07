@@ -1,0 +1,20 @@
+---
+title: ETPA
+description: Velocity 代理跨服插件框架，提供跨服消息 API 与跨服 TPA 服务。
+---
+
+**当前版本：** `0.1.0-SNAPSHOT`
+
+ETPA 运行在 Velocity 代理层，为其他插件提供跨服消息总线，并附带跨服 TPA 玩家传送请求。
+
+## 工作方式
+
+ETPA 在 Velocity 代理和 Minecraft 后端服之间使用 `etpa:bridge` 插件消息通道。消息通过在线玩家连接承载，因此目标后端服至少需要一名在线玩家。
+
+<EtpaArchitecture />
+
+## 文档
+
+- [安装与配置](/projects/etpa/install)：准备环境、构建并部署 ETPA。
+- [命令与权限](/projects/etpa/commands)：查看 TPA 玩家命令和管理员命令。
+- [开发者 API](/projects/etpa/api)：在其他 Velocity 插件中订阅跨服消息。
